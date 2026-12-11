@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
+<title>聖誕數數大挑戰</title>
+<style>
+:root {
+  --primary-color: #e74c3c;
+  --secondary-color: #27ae60;
+  --bg-color: #0b1a2a;
+  --text-color: #f5f5f5;
+  --red-highlight: #ff4d4f;
+  --blue-line: #3498db;
+  --success-color: #2ecc71;
+  --gold: #f1c40f;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background: linear-gradient(180deg, #0b1a2a 0%, #1a2f4a 50%, #0d2137 100%);
+  color: var(--text-color);
+  font-family: 'Segoe UI', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* 飄雪背景（只在主頁顯示） */
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  display: block;
+}
+
+.snowflake {
+  position: absolute;
+  color: #fff;
+  font-size: 18px;
+  opacity: 0.7;
+  animation: fall linear infinite;
+  text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
+}
+
+header {
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(90deg, #8B0000, #c0392b, #8B0000);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-bottom: 3px solid var(--gold);
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.header-btn {
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  touch-action: manipulation;
+}
+
+.header-btn:hover {
+  background: rgba(255,255,255,0.3);
+  border-color: var(--gold);
+}
+
+#main-wrapper {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 12px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 5;
+}
+
+#scalable-content {
+  width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center center;
+  transition: transform 0.15s ease-out;
+  flex-shrink: 0;
+}
+
+#home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+.main-title {
+  font-size: 38px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 24px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  background: linear-gradient(135deg, #c0392b, #e74c3c, #c0392b);
+  padding: 14px 36px;
+  border-radius: 30px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.menu-card {
+  background: linear-gradient(180deg, #1e3a5f, #152a45);
+  border: 3px solid #2c5282;
+  border-radius: 20px;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  touch-action: manipulation;
+}
+
+.menu-card:active {
+  transform: scale(0.96);
+}
+
+.menu-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+}
+
+.card-icons {
+  font-size: 32px;
+  margin-bottom: 10px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.card-tag {
+  font-size: 14px;
+  color: #a0aec0;
+  margin-top: 4px;
+}
+
+#practice-page {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.instructions {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 12px;
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(90deg, #1e3a5f, #2c5282);
+  padding: 10px 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  box-sizing: border-box;
+  border-left: 5px solid var(--gold);
+}
+
+.fruit-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.fruit-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.fruit-group {
+  background: rgba(255,255,255,0.08);
+  border: 3px dashed #4a6fa5;
+  border-radius: 16px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 60px;
+  touch-action: manipulation;
+  box-sizing: border-box;
+}
+
+.fruit-group.counted {
+  border: 4px solid var(--red-highlight) !important;
+  background-color: rgba(255, 77, 79, 0.15) !important;
+  box-shadow: 0 0 16px rgba(255, 77, 79, 0.5);
+}
+
+.fruit-item {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.blue-line {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 2px;
+  margin: 8px 0 12px 0;
+  display: none;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.answer-section {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.question-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+.options-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.option-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 4px solid #4a6fa5;
+  background: linear-gradient(180deg, #1e3a5f, #152a45);
+  font-size: 30px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  touch-action: manipulation;
+}
+
+.option-btn.selected {
+  border: 5px solid var(--red-highlight);
+  color: #fff;
+  background: linear-gradient(180deg, #c0392b, #e74c3c);
+  box-shadow: 0 0 20px rgba(255, 77, 79, 0.6);
+  transform: scale(1.06);
+}
+
+.action-bar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.submit-btn {
+  background: linear-gradient(180deg, #27ae60, #2ecc71);
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(46, 204, 113, 0.4);
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.submit-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* 一般反饋彈窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background: linear-gradient(180deg, #1e3a5f, #0d2137);
+  border-radius: 24px;
+  padding: 26px;
+  text-align: center;
+  max-width: 400px;
+  width: 85%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 3px solid var(--gold);
+}
+
+.modal-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.modal-btn {
+  background: linear-gradient(180deg, #c0392b, #e74c3c);
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  font-size: 19px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+}
+
+/* 任務完成慶祝彈窗 */
+.celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, #1a3a2a 0%, #0a1520 70%);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.celebration-content {
+  text-align: center;
+  z-index: 10;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.celebration-title {
+  font-size: 42px;
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(241, 196, 15, 0.8), 2px 2px 8px #000;
+  margin-bottom: 16px;
+}
+
+.celebration-msg {
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 4px #000;
+  line-height: 1.5;
+}
+
+.celebration-btn {
+  background: linear-gradient(180deg, #c0392b, #e74c3c);
+  color: white;
+  border: 3px solid var(--gold);
+  padding: 14px 40px;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(241, 196, 15, 0.5);
+  touch-action: manipulation;
+  transition: transform 0.2s;
+}
+
+.celebration-btn:active {
+  transform: scale(0.95);
+}
+
+/* 慶祝用飄浮 emoji */
+.float-emoji {
+  position: absolute;
+  font-size: 36px;
+  animation: floatUp 4s ease-in infinite;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 進度顯示 */
+.progress-badge {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: rgba(0,0,0,0.5);
+  color: var(--gold);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  z-index: 15;
+  border: 1px solid var(--gold);
+}
+</style>
+</head>
+<body>
+<!-- 飄雪背景（只在主頁顯示） -->
+<div class="snow-container" id="snow-container"></div>
+
+<header id="app-header">
+  <div class="header-title" id="page-title">🎄 聖誕數數大挑戰</div>
+  <div style="display: flex; gap: 10px;">
+    <button class="header-btn" id="back-btn" style="display: none;" onclick="goHome()">⬅️ 返回主頁</button>
+    <button class="header-btn" id="audio-btn" onclick="toggleAudio()">🔊 發聲模式</button>
+  </div>
+</header>
+
+<div class="progress-badge" id="progress-badge">完成：0 / 10</div>
+
+<div id="main-wrapper">
+  <div id="scalable-content">
+    <!-- 主頁 -->
+    <div id="home-page">
+      <div class="main-title">🎄 聖誕數數大挑戰 🎅</div>
+      <div class="menu-grid">
+        <div class="menu-card" onclick="startPractice(1)">
+          <div class="card-icons">🎄</div>
+          <div class="card-title">1個一數</div>
+          <div class="card-tag">20以內</div>
+        </div>
+        <div class="menu-card" onclick="startPractice(2)">
+          <div class="card-icons">🎄🎄</div>
+          <div class="card-title">2個一數</div>
+          <div class="card-tag">20以內</div>
+        </div>
+        <div class="menu-card" onclick="startPractice(5)">
+          <div class="card-icons">🎄🎄🎄🎄🎄</div>
+          <div class="card-title">5個一數</div>
+          <div class="card-tag">50以內</div>
+        </div>
+        <div class="menu-card" onclick="startPractice(10)">
+          <div class="card-icons" style="font-size: 18px;">🎄🎄🎄🎄🎄🎄🎄🎄🎄🎄</div>
+          <div class="card-title">10個一數</div>
+          <div class="card-tag">50以內</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 練習頁面 -->
+    <div id="practice-page">
+      <div class="instructions" id="instructions-text">數一數這裡有幾多棵聖誕樹？</div>
+      <div class="fruit-container" id="fruit-container"></div>
+      <div class="blue-line" id="blue-line"></div>
+      <div class="answer-section" id="answer-section">
+        <div class="question-title" id="question-title">請問呢到有幾多棵聖誕樹？</div>
+        <div class="options-row" id="options-row"></div>
+        <div class="action-bar">
+          <button class="submit-btn" id="submit-btn" disabled onclick="submitAnswer()">✅ 提交答案</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 一般反饋彈窗 -->
+<div class="modal-overlay" id="feedback-modal">
+  <div class="modal-content">
+    <div class="modal-icon" id="modal-icon">🎉</div>
+    <div class="modal-title" id="modal-title">你好勁啊！數啱左喇！！</div>
+    <button class="modal-btn" id="modal-btn" onclick="closeModal()">下一題</button>
+  </div>
+</div>
+
+<!-- 任務完成慶祝彈窗 -->
+<div class="celebration-overlay" id="celebration-overlay">
+  <div class="celebration-content">
+    <div class="celebration-title">🎄 任務完成 🎅</div>
+    <div class="celebration-msg">你已經完成左今日嘅數學任務喇！<br>恭喜曬！！</div>
+    <button class="celebration-btn" onclick="closeCelebration()">繼續挑戰 🎁</button>
+  </div>
+</div>
+
+<script>
+let isFruitAudioOn = true;
+let currentStep = 2;
+let totalGroups = 0;
+let countedGroups = 0;
+let currentFruit = '🎄';
+let currentFruitName = '棵聖誕樹';
+let selectedOption = null;
+let correctAnswer = 0;
+let currentOptions = [];
+let optionSpeechTimestamps = {};
+let completedCount = 0;
+
+const christmasItems = [
+  { emoji: '🎄', name: '棵聖誕樹' },
+  { emoji: '🎅', name: '個聖誕老人' },
+  { emoji: '🎁', name: '份聖誕禮物' },
+  { emoji: '⛄', name: '個雪人' },
+  { emoji: '☃️', name: '個雪人' },
+  { emoji: '❄️', name: '片雪花' },
+  { emoji: '🔔', name: '個聖誕鐘' }
+];
+
+// 產生飄雪
+function createSnow() {
+  const container = document.getElementById('snow-container');
+  container.innerHTML = '';
+  for (let i = 0; i < 45; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerText = '❄';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.animationDuration = (Math.random() * 6 + 5) + 's';
+    flake.style.animationDelay = (Math.random() * 6) + 's';
+    flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+    container.appendChild(flake);
+  }
+}
+
+function autoScale() {
+  const wrapper = document.getElementById('main-wrapper');
+  const content = document.getElementById('scalable-content');
+  if (!wrapper || !content) return;
+  const baseWidth = 880;
+  const contentHeight = content.scrollHeight || content.offsetHeight;
+  const availableWidth = wrapper.clientWidth - 16;
+  const availableHeight = wrapper.clientHeight - 16;
+  if (contentHeight <= 0 || availableWidth <= 0 || availableHeight <= 0) return;
+  const scaleX = availableWidth / baseWidth;
+  const scaleY = availableHeight / contentHeight;
+  const scaleFactor = Math.min(scaleX, scaleY);
+  content.style.transform = `scale(${scaleFactor})`;
+}
+
+const resizeObserver = new ResizeObserver(() => autoScale());
+const scalableContentEl = document.getElementById('scalable-content');
+if (scalableContentEl) resizeObserver.observe(scalableContentEl);
+
+function resetOptionAudioTimestamps() {
+  optionSpeechTimestamps = {};
+}
+
+function playSpeech(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const spokenText = String(text).replace(/數/g, '嫂');
+    const utterance = new SpeechSynthesisUtterance(spokenText);
+    utterance.lang = 'zh-HK';
+    utterance.rate = 0.85;
+    const voices = window.speechSynthesis.getVoices();
+    const cantoneseVoice = voices.find(v => v.lang === 'zh-HK' || v.lang === 'yue-Hant-HK' || v.lang.includes('HK'));
+    if (cantoneseVoice) utterance.voice = cantoneseVoice;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+function speakAnswerOption(numberValue) {
+  const now = Date.now();
+  const lastTime = optionSpeechTimestamps[numberValue] || 0;
+  if (now - lastTime < 10000) return;
+  optionSpeechTimestamps[numberValue] = now;
+  playSpeech(numberValue.toString());
+}
+
+function toggleAudio() {
+  isFruitAudioOn = !isFruitAudioOn;
+  const btn = document.getElementById('audio-btn');
+  if (isFruitAudioOn) {
+    btn.innerHTML = '🔊 發聲模式';
+    btn.style.background = 'rgba(255,255,255,0.15)';
+    btn.style.color = '#fff';
+  } else {
+    btn.innerHTML = '🔇 靜音模式';
+    btn.style.background = '#ffe58f';
+    btn.style.color = '#333';
+  }
+}
+
+function updateProgressBadge() {
+  document.getElementById('progress-badge').innerText = `完成：${completedCount} / 10`;
+}
+
+function goHome() {
+  document.getElementById('home-page').style.display = 'flex';
+  document.getElementById('practice-page').style.display = 'none';
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('page-title').innerText = '🎄 聖誕數數大挑戰';
+  // 顯示飛雪
+  document.getElementById('snow-container').style.display = 'block';
+  autoScale();
+}
+
+function startPractice(step) {
+  currentStep = step;
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('practice-page').style.display = 'flex';
+  document.getElementById('back-btn').style.display = 'flex';
+  document.getElementById('page-title').innerText = `🎄 ${step}個一數練習`;
+  // 隱藏飛雪（練習頁不要飛雪）
+  document.getElementById('snow-container').style.display = 'none';
+  generateQuestion();
+}
+
+function generateQuestion() {
+  resetOptionAudioTimestamps();
+
+  // 隨機選擇聖誕物品
+  const item = christmasItems[Math.floor(Math.random() * christmasItems.length)];
+  currentFruit = item.emoji;
+  currentFruitName = item.name;
+
+  // 更新指示文字與問題文字
+  document.getElementById('instructions-text').innerText = `數一數這裡有幾多${currentFruitName}？`;
+  document.getElementById('question-title').innerText = `請問呢到有幾多${currentFruitName}？`;
+
+  // 1、2 個一數：20 以內；5、10 個一數：50 以內
+  const maxTotal = (currentStep === 1 || currentStep === 2) ? 20 : 50;
+  const maxGroups = Math.floor(maxTotal / currentStep);
+  totalGroups = Math.floor(Math.random() * (maxGroups - 1)) + 2;
+  correctAnswer = totalGroups * currentStep;
+
+  countedGroups = 0;
+  selectedOption = null;
+  generateDistractors();
+
+  document.getElementById('blue-line').style.display = 'none';
+  document.getElementById('answer-section').style.display = 'none';
+  document.getElementById('submit-btn').disabled = true;
+
+  renderFruitGrid();
+  playSpeech(`請用${currentStep}個一數，數一下呢到有幾多${currentFruitName}啦`);
+  autoScale();
+}
+
+function generateDistractors() {
+  const wrongCandidates = new Set();
+  if (totalGroups !== correctAnswer) wrongCandidates.add(totalGroups);
+  if (correctAnswer - currentStep > 0) wrongCandidates.add(correctAnswer - currentStep);
+  wrongCandidates.add(correctAnswer + currentStep);
+  if (correctAnswer - 1 > 0) wrongCandidates.add(correctAnswer - 1);
+  wrongCandidates.add(correctAnswer + 1);
+
+  const maxTotal = (currentStep === 1 || currentStep === 2) ? 20 : 50;
+  const validWrong = Array.from(wrongCandidates).filter(val => val !== correctAnswer && val > 0 && val <= maxTotal);
+  validWrong.sort(() => Math.random() - 0.5);
+  const chosenWrong = validWrong.slice(0, 2);
+  currentOptions = [correctAnswer, ...chosenWrong];
+  shuffleOptions();
+}
+
+function shuffleOptions() {
+  currentOptions.sort(() => Math.random() - 0.5);
+}
+
+function renderFruitGrid() {
+  const container = document.getElementById('fruit-container');
+  container.innerHTML = '';
+
+  // 每行組數改為隨機
+  let groupsPerRow;
+  if (currentStep === 1) {
+    groupsPerRow = Math.floor(Math.random() * 4) + 4; // 4~7
+  } else if (currentStep === 2) {
+    groupsPerRow = Math.floor(Math.random() * 3) + 3; // 3~5
+  } else if (currentStep === 5) {
+    groupsPerRow = Math.floor(Math.random() * 2) + 2; // 2~3
+  } else {
+    groupsPerRow = Math.floor(Math.random() * 2) + 1; // 1~2
+  }
+
+  let currentRow = document.createElement('div');
+  currentRow.className = 'fruit-row';
+
+  for (let i = 0; i < totalGroups; i++) {
+    if (i > 0 && i % groupsPerRow === 0) {
+      container.appendChild(currentRow);
+      currentRow = document.createElement('div');
+      currentRow.className = 'fruit-row';
+    }
+    const groupDiv = document.createElement('div');
+    groupDiv.className = 'fruit-group';
+    groupDiv.dataset.index = i;
+    for (let f = 0; f < currentStep; f++) {
+      const fruitSpan = document.createElement('span');
+      fruitSpan.className = 'fruit-item';
+      fruitSpan.innerText = currentFruit;
+      groupDiv.appendChild(fruitSpan);
+    }
+    groupDiv.onclick = () => handleGroupClick(i, groupDiv);
+    currentRow.appendChild(groupDiv);
+  }
+  container.appendChild(currentRow);
+}
+
+function handleGroupClick(index, element) {
+  if (index !== countedGroups) return;
+  element.classList.add('counted');
+  countedGroups++;
+  const currentCount = countedGroups * currentStep;
+  if (isFruitAudioOn) {
+    playSpeech(currentCount.toString());
+  }
+  if (countedGroups === totalGroups) {
+    setTimeout(() => showAnswerSection(), 1500);
+  }
+}
+
+function showAnswerSection() {
+  document.getElementById('blue-line').style.display = 'block';
+  document.getElementById('answer-section').style.display = 'flex';
+  playSpeech(`請問呢到有幾多${currentFruitName}？`);
+  renderOptions();
+  autoScale();
+}
+
+function renderOptions() {
+  const optionsRow = document.getElementById('options-row');
+  optionsRow.innerHTML = '';
+  currentOptions.forEach(val => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    if (selectedOption === val) btn.classList.add('selected');
+    btn.innerText = val;
+    btn.onclick = () => selectOption(val, btn);
+    optionsRow.appendChild(btn);
+  });
+}
+
+function selectOption(value, element) {
+  selectedOption = value;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  element.classList.add('selected');
+  document.getElementById('submit-btn').disabled = false;
+  speakAnswerOption(value);
+}
+
+function submitAnswer() {
+  if (selectedOption === null) return;
+  const modal = document.getElementById('feedback-modal');
+  const icon = document.getElementById('modal-icon');
+  const title = document.getElementById('modal-title');
+  const btn = document.getElementById('modal-btn');
+
+  if (selectedOption === correctAnswer) {
+    completedCount++;
+    updateProgressBadge();
+
+    icon.innerText = '🎉';
+    title.innerText = '你好勁啊！數啱左喇！！';
+    title.style.color = '#2ecc71';
+    btn.innerText = '下一題';
+    btn.onclick = () => {
+      closeModal();
+      if (completedCount > 0 && completedCount % 10 === 0) {
+        showCelebration();
+      } else {
+        generateQuestion();
+      }
+    };
+    playSpeech('你好勁啊!數啱左喇!!');
+  } else {
+    icon.innerText = '💪';
+    title.innerText = '數錯左！！唔緊要，再數過啦！';
+    title.style.color = '#ff4d4f';
+    btn.innerText = '再試一次';
+    btn.onclick = () => {
+      closeModal();
+      resetCurrentQuestion();
+    };
+    playSpeech('數錯左!!唔緊要，再數過啦!');
+  }
+  modal.style.display = 'flex';
+}
+
+function resetCurrentQuestion() {
+  resetOptionAudioTimestamps();
+  countedGroups = 0;
+  selectedOption = null;
+  document.querySelectorAll('.fruit-group').forEach(el => el.classList.remove('counted'));
+  document.getElementById('blue-line').style.display = 'none';
+  document.getElementById('answer-section').style.display = 'none';
+  document.getElementById('submit-btn').disabled = true;
+  shuffleOptions();
+  playSpeech(`請用${currentStep}個一數，數一下呢到有幾多${currentFruitName}啦`);
+  autoScale();
+}
+
+function closeModal() {
+  document.getElementById('feedback-modal').style.display = 'none';
+}
+
+// 任務完成慶祝
+function showCelebration() {
+  const overlay = document.getElementById('celebration-overlay');
+  overlay.style.display = 'flex';
+
+  document.querySelectorAll('.float-emoji').forEach(el => el.remove());
+
+  const emojis = ['🎄', '🎅', '🎁', '⛄', '☃️', '❄️', '🔔', '⭐', '🎉', '✨'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    el.style.animationDelay = (Math.random() * 2) + 's';
+    el.style.fontSize = (Math.random() * 20 + 28) + 'px';
+    overlay.appendChild(el);
+  }
+
+  playSpeech('你已經完成左今日嘅數學任務喇!恭喜曬!!');
+}
+
+function closeCelebration() {
+  document.getElementById('celebration-overlay').style.display = 'none';
+  document.querySelectorAll('.float-emoji').forEach(el => el.remove());
+  // 返回主頁重新選擇
+  goHome();
+}
+
+// 初始化
+window.addEventListener('resize', autoScale);
+window.addEventListener('orientationchange', () => setTimeout(autoScale, 100));
+window.addEventListener('load', () => {
+  autoScale();
+  createSnow();
+  updateProgressBadge();
+});
+
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('gestureend', e => e.preventDefault());
+
+let lastTouchEnd = 0;
+document.addEventListener('touchend', event => {
+  const now = (new Date()).getTime();
+  if (now - lastTouchEnd <= 300) event.preventDefault();
+  lastTouchEnd = now;
+}, false);
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
